@@ -50,7 +50,7 @@ export function DonateButton({ className }: { className?: string }) {
     <button
       type="button"
       onClick={openDonation}
-      className={`${classesFor("donate")} ${className ?? ""}`}
+      className={`${classesFor("donate")} xl:whitespace-nowrap ${className ?? ""}`}
     >
       <Heart className="h-5 w-5 fill-primary" aria-hidden="true" />
       Donate Now

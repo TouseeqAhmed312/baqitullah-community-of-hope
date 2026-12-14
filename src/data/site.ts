@@ -8,6 +8,10 @@ export const site = {
   // PLACEHOLDER contact details — replace with official information
   phone: { display: "+92 000 0000000", href: "tel:+920000000000" },
   whatsapp: { display: "+92 000 0000000", href: "https://wa.me/920000000000" },
+  // Set to true once the phone, email, WhatsApp and address above are the official, confirmed details.
+  contactConfirmed: false,
+  // Google Maps embed URL for the verified office location. Leave empty until confirmed.
+  mapEmbedUrl: "",
   email: { display: "info@bwfoundation.org", href: "mailto:info@bwfoundation.org" },
   address: {
     line1: "Office Address (Placeholder)",
@@ -34,4 +38,5 @@ export const navLinks = [
   { label: "Gallery", to: "/gallery" },
   { label: "News", to: "/news" },
   { label: "Contact", to: "/contact" },
+  { label: "Track Your Donation", to: "/track-donation" },
 ];

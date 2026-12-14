@@ -3,7 +3,7 @@ import { HandHeart, CheckSquare } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { PageHero } from "@/components/Hero";
 import FormSuccess from "@/components/FormSuccess";
-import { FormInput, FormSelect } from "@/components/FormFields";
+import { FormInput, FormSelect, FormTextarea } from "@/components/FormFields";
 import { isValidPhone } from "@/utils/validation";
 import { saveRecord } from "@/utils/storage";
 import { generateDemoId } from "@/utils/generateDemoId";
@@ -14,9 +14,10 @@ type FormState = {
   city: string;
   skills: string[];
   availability: string;
+  motivation: string;
 };
 
-const initial: FormState = { name: "", phone: "", city: "", skills: [], availability: "" };
+const initial: FormState = { name: "", phone: "", city: "", skills: [], availability: "", motivation: "" };
 
 const skillOptions = ["Teaching", "Medical", "Fundraising", "Events", "Social Media"];
 const availabilityOptions = ["Weekdays", "Weekends", "Flexible", "Full Time", "Part Time"];
@@ -44,8 +45,7 @@ export default function Volunteer() {
     if (!form.phone.trim()) err.phone = "Phone number is required.";
     else if (!isValidPhone(form.phone)) err.phone = "Please enter a valid phone number.";
     if (!form.city.trim()) err.city = "City is required.";
-    if (form.skills.length === 0) err.skills = "Please select at least one skill.";
-    if (!form.availability) err.availability = "Please choose your availability.";
+    if (!form.motivation.trim()) err.motivation = "Please tell us why you want to join us.";
     setErrors(err);
     if (Object.keys(err).length > 0) return;
 
@@ -63,7 +63,7 @@ export default function Volunteer() {
     <>
       <PageHero
         title="Become a Volunteer"
-        subtitle="Your time, skills and dedication can make a meaningful difference. Join us in supporting education, healthcare and community welfare initiatives."
+        subtitle="Your time, skills and dedication can make a meaningful difference. Join us in supporting children, education, healthcare and community welfare."
         image="https://images.pexels.com/photos/6647175/pexels-photo-6647175.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         imageAlt="Group of smiling volunteers standing together outdoors"
       />
@@ -78,15 +78,15 @@ export default function Volunteer() {
           <div className="mx-auto max-w-3xl rounded-3xl bg-cream p-8 shadow-lg ring-1 ring-neutral-100 sm:p-10">
             {success ? (
               <FormSuccess
-                title="Thank You for Volunteering!"
-                message="Thank you for your interest in volunteering! Your demo registration has been received. Our team will contact you when opportunities become available."
-                receiptLabel="Registration Reference"
+                title="Thank You for Your Interest!"
+                message="Your volunteer application has been received. Our team will contact you when opportunities are available."
+                receiptLabel="Application ID (Demo)"
                 receiptValue={success.id}
                 details={[
                   { label: "Full Name", value: form.name },
                   { label: "City", value: form.city },
-                  { label: "Skills", value: form.skills.join(", ") },
-                  { label: "Availability", value: form.availability },
+                  ...(form.skills.length ? [{ label: "Skills", value: form.skills.join(", ") }] : []),
+                  ...(form.availability ? [{ label: "Availability", value: form.availability }] : []),
                   { label: "Submission Date", value: success.date },
                 ]}
                 notice="This is a demo registration. It does not confirm that you have officially joined the foundation."
@@ -127,8 +127,7 @@ export default function Volunteer() {
                     onChange={(e) => set({ city: e.target.value })}
                   />
                   <FormSelect
-                    label="Availability"
-                    required
+                    label="Availability (Optional)"
                     options={availabilityOptions}
                     value={form.availability}
                     error={errors.availability}
@@ -136,10 +135,21 @@ export default function Volunteer() {
                   />
                 </div>
 
+                <div className="mt-5">
+                  <FormTextarea
+                    label="Why do you want to join us?"
+                    required
+                    rows={5}
+                    placeholder="Tell us a little about yourself and how you would like to help"
+                    value={form.motivation}
+                    error={errors.motivation}
+                    onChange={(e) => set({ motivation: e.target.value })}
+                  />
+                </div>
+
                 <fieldset className="mt-6">
                   <legend className="mb-3 block text-sm font-semibold text-charcoal">
-                    Skills <span className="text-gold">*</span>
-                    <span className="ml-2 font-normal text-paragraph">(select all that apply)</span>
+                    Skills <span className="ml-2 font-normal text-paragraph">(optional — select all that apply)</span>
                   </legend>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {skillOptions.map((s) => {
@@ -171,10 +181,10 @@ export default function Volunteer() {
 
                 <button
                   type="submit"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-8 py-3.5 text-base font-bold text-white transition-colors duration-300 hover:bg-primary sm:w-auto"
+                  className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-secondary px-8 py-3.5 text-base font-bold text-white transition-colors duration-300 hover:bg-primary sm:w-auto"
                 >
                   <HandHeart className="h-5 w-5" aria-hidden="true" />
-                  Register as Volunteer
+                  Submit Volunteer Application
                 </button>
                 <p className="mt-4 flex items-start gap-2 rounded-xl bg-gold/15 px-4 py-3 text-sm font-semibold text-primary">
                   <CheckSquare className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />

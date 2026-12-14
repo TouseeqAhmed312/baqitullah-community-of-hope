@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ActivitiesRouteImport } from './routes/activities'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdmissionRouteImport } from './routes/admission'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
@@ -19,6 +20,7 @@ import { Route as FacilitiesRouteImport } from './routes/facilities'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as SponsorRouteImport } from './routes/sponsor'
+import { Route as TrackDonationRouteImport } from './routes/track-donation'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 
 const IndexRoute = IndexRouteImport.update({
@@ -34,6 +36,11 @@ const AboutRoute = AboutRouteImport.update({
 const ActivitiesRoute = ActivitiesRouteImport.update({
   id: '/activities',
   path: '/activities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdmissionRoute = AdmissionRouteImport.update({
@@ -71,6 +78,11 @@ const SponsorRoute = SponsorRouteImport.update({
   path: '/sponsor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrackDonationRoute = TrackDonationRouteImport.update({
+  id: '/track-donation',
+  path: '/track-donation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VolunteerRoute = VolunteerRouteImport.update({
   id: '/volunteer',
   path: '/volunteer',
@@ -81,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/activities': typeof ActivitiesRoute
+  '/admin': typeof AdminRoute
   '/admission': typeof AdmissionRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -88,12 +101,14 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/news': typeof NewsRoute
   '/sponsor': typeof SponsorRoute
+  '/track-donation': typeof TrackDonationRoute
   '/volunteer': typeof VolunteerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/activities': typeof ActivitiesRoute
+  '/admin': typeof AdminRoute
   '/admission': typeof AdmissionRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -101,6 +116,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/news': typeof NewsRoute
   '/sponsor': typeof SponsorRoute
+  '/track-donation': typeof TrackDonationRoute
   '/volunteer': typeof VolunteerRoute
 }
 export interface FileRoutesById {
@@ -108,6 +124,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/activities': typeof ActivitiesRoute
+  '/admin': typeof AdminRoute
   '/admission': typeof AdmissionRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -115,6 +132,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/news': typeof NewsRoute
   '/sponsor': typeof SponsorRoute
+  '/track-donation': typeof TrackDonationRoute
   '/volunteer': typeof VolunteerRoute
 }
 export interface FileRouteTypes {
@@ -123,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/activities'
+    | '/admin'
     | '/admission'
     | '/contact'
     | '/donate'
@@ -130,12 +149,14 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/news'
     | '/sponsor'
+    | '/track-donation'
     | '/volunteer'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/activities'
+    | '/admin'
     | '/admission'
     | '/contact'
     | '/donate'
@@ -143,12 +164,14 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/news'
     | '/sponsor'
+    | '/track-donation'
     | '/volunteer'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/activities'
+    | '/admin'
     | '/admission'
     | '/contact'
     | '/donate'
@@ -156,6 +179,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/news'
     | '/sponsor'
+    | '/track-donation'
     | '/volunteer'
   fileRoutesById: FileRoutesById
 }
@@ -163,6 +187,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ActivitiesRoute: typeof ActivitiesRoute
+  AdminRoute: typeof AdminRoute
   AdmissionRoute: typeof AdmissionRoute
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
@@ -170,6 +195,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   NewsRoute: typeof NewsRoute
   SponsorRoute: typeof SponsorRoute
+  TrackDonationRoute: typeof TrackDonationRoute
   VolunteerRoute: typeof VolunteerRoute
 }
 
@@ -194,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/activities'
       fullPath: '/activities'
       preLoaderRoute: typeof ActivitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admission': {
@@ -245,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SponsorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/track-donation': {
+      id: '/track-donation'
+      path: '/track-donation'
+      fullPath: '/track-donation'
+      preLoaderRoute: typeof TrackDonationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/volunteer': {
       id: '/volunteer'
       path: '/volunteer'
@@ -259,6 +299,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ActivitiesRoute: ActivitiesRoute,
+  AdminRoute: AdminRoute,
   AdmissionRoute: AdmissionRoute,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
@@ -266,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   NewsRoute: NewsRoute,
   SponsorRoute: SponsorRoute,
+  TrackDonationRoute: TrackDonationRoute,
   VolunteerRoute: VolunteerRoute,
 }
 export const routeTree = rootRouteImport

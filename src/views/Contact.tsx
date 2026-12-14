@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import FormBlock from "@/components/FormBlock";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { PageHero, DonateCta } from "@/components/Hero";
 import { site } from "@/data/site";
+
+const PENDING = "Official details will be published once confirmed.";
 
 const faqs = [
   {
@@ -86,8 +88,8 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        title="Contact Us"
-        subtitle="We would love to hear from you — whether you want to give, volunteer or simply learn more."
+        title="Contact Baqitullah Welfare Foundation"
+        subtitle="We would love to hear from you. Contact us for donations, sponsorship, admissions, volunteering and general inquiries."
         image="https://images.pexels.com/photos/8617994/pexels-photo-8617994.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         imageAlt="Children raising their hands eagerly in a bright classroom"
       />
@@ -98,14 +100,23 @@ export default function Contact() {
           <SectionHeading
             eyebrow="Get In Touch"
             title="Contact Information"
-            subtitle="The details below are clearly labelled placeholders. Official contact information will replace them once provided."
+            subtitle="Reach us by phone, email, WhatsApp or the form below."
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: MapPin, title: "Office Address", lines: [site.address.line1, site.address.line2] },
-              { icon: Phone, title: "Phone Number", lines: [site.phone.display, "Placeholder number"] },
-              { icon: Mail, title: "Email Address", lines: [site.email.display, "Placeholder email"] },
-            ].map((c) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {(site.contactConfirmed
+              ? [
+                  { icon: Phone, title: "Phone Number", lines: [site.phone.display] },
+                  { icon: Mail, title: "Email Address", lines: [site.email.display] },
+                  { icon: MapPin, title: "Office Address", lines: [site.address.line1, site.address.line2] },
+                  { icon: MessageCircle, title: "WhatsApp", lines: [site.whatsapp.display] },
+                ]
+              : [
+                  { icon: Phone, title: "Phone Number", lines: [PENDING] },
+                  { icon: Mail, title: "Email Address", lines: [PENDING] },
+                  { icon: MapPin, title: "Office Address", lines: [PENDING] },
+                  { icon: MessageCircle, title: "WhatsApp", lines: [PENDING] },
+                ]
+            ).map((c) => (
               <div
                 key={c.title}
                 className="rounded-2xl bg-cream p-7 text-center transition-transform duration-300 hover:-translate-y-1"
@@ -155,8 +166,8 @@ export default function Contact() {
               fields={contactFields}
               submitLabel="Send Message"
               storageKey="bwf_contacts"
-              successTitle="Message received! We will reply soon."
-              successMessage="Your message has been saved in this browser as a demo submission. Our team will respond as soon as possible."
+              successTitle="Thank you! Your message has been received. Our team will contact you."
+              successMessage="(Demo submission — your message is saved in this browser only.)"
             />
           </div>
           <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-neutral-100 sm:p-10">
@@ -184,17 +195,18 @@ export default function Contact() {
           <SectionHeading
             eyebrow="Find Us"
             title="Our Location"
-            subtitle="A map will be embedded here once the foundation's official address and coordinates are confirmed."
+            subtitle="Visit our office."
           />
+          {site.mapEmbedUrl ? (
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl shadow-sm ring-1 ring-neutral-100">
+              <iframe title="Baqitullah Welfare Foundation office location" src={site.mapEmbedUrl} className="h-[400px] w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </div>
+          ) : (
           <div className="mx-auto flex max-w-4xl flex-col items-center rounded-3xl border-2 border-dashed border-secondary/40 bg-cream px-8 py-20 text-center">
             <MapPin className="h-14 w-14 text-secondary" aria-hidden="true" />
-            <h3 className="mt-5 text-2xl font-bold text-primary">Map Placeholder</h3>
-            <p className="mt-3 max-w-xl leading-relaxed">
-              The official location of Baqitullah Welfare Foundation has not yet been published.
-              When the address and map coordinates are provided, an interactive map will appear
-              here.
-            </p>
+            <h3 className="mt-5 text-2xl font-bold text-primary">Official location will be updated soon.</h3>
           </div>
+          )}
         </div>
       </section>
 

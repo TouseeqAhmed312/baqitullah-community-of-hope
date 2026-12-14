@@ -42,7 +42,7 @@ export default function Header() {
   }, [location.pathname]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-4 py-2 text-[15px] font-semibold transition-colors duration-200 ${
+    `whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] font-semibold transition-colors 2xl:px-4 duration-200 ${
       isActive ? "bg-white/15 text-gold" : "text-white hover:text-gold"
     }`;
 
