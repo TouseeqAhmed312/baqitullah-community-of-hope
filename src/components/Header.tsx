@@ -19,7 +19,6 @@ function TopBar() {
             {site.email.display}
           </a>
         </div>
-        <DonateButton className="!px-5 !py-2 !text-sm" />
       </div>
     </div>
   );
