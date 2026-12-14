@@ -62,6 +62,13 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-paragraph: var(--paragraph);
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --max-width-7\.5xl: 84rem;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -80,10 +87,14 @@
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.322 0.058 163.5); /* #0B3D2E */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.506 0.099 164.6); /* #147A5A */
+  --secondary-foreground: oklch(1 0 0);
+  --gold: oklch(0.716 0.135 86.3); /* #C9A227 */
+  --cream: oklch(0.97 0.009 91.5); /* #F7F5EF */
+  --charcoal: oklch(0.218 0 0); /* #1A1A1A */
+  --paragraph: oklch(0.47 0 0); /* #5A5A5A */
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
   --accent: oklch(0.968 0.007 247.896);
@@ -149,8 +160,32 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
-    color: var(--color-foreground);
+    color: var(--color-paragraph);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2rem; }
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--primary);
 }

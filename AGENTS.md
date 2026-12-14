@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Migrated pages live in src/views and are rendered by thin route files in src/routes; components import Link/NavLink from src/lib/router-compat.tsx to keep the original API on TanStack Router.

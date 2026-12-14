@@ -1,0 +1,7 @@
+[
+{"capability":"code/pages (11 routes)","source":"Bolt Vite+React Router","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"theme/fonts","source":"tailwind.config.js","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"form submissions (donations, sponsorship, admission, contact, volunteer, newsletter)","source":"browser localStorage demo","outcome":"keep as demo","status":"done","next_action":"Optional: store in Lovable Cloud later"},
+{"capability":"database/records/auth","source":"none (supabase-js installed but unused)","outcome":"not applicable","status":"verified","next_action":"none"},
+{"capability":"secrets/webhooks/schedules","source":"none","outcome":"not applicable","status":"verified","next_action":"none"}
+]
